@@ -1,0 +1,16 @@
+(version 1)
+
+# Reinforced isolation between 230 V copper and the low-voltage side
+(rule "mains_to_low_voltage"
+  (constraint clearance (min 6mm))
+  (condition "A.hasNetclass('Mains') && !B.hasNetclass('Mains') && B.Type != 'Hole'"))
+
+# Terminal block J1 keeps its own rated 5.08 mm pitch (2.48 mm copper gap between its two pads)
+(rule "mains_between_conductors"
+  (constraint clearance (min 2.5mm))
+  (condition "A.hasNetclass('Mains') && B.hasNetclass('Mains') && A.NetName != B.NetName && !(A.memberOfFootprint('J1') && B.memberOfFootprint('J1'))"))
+
+# Mounting screws and their brass inserts: no metal near 230 V (6 mm creepage plus the screw head beyond the hole)
+(rule "mains_to_mounting_holes"
+  (constraint hole_clearance (min 7mm))
+  (condition "A.hasNetclass('Mains') && B.memberOfFootprint('H*')"))

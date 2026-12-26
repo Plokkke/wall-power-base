@@ -1,0 +1,49 @@
+# Cotes partagées par la platine (enclosure/), la carte (hardware/) et les appareils. Millimètres.
+# Pour la platine, le modèle 3D (enclosure/wall-power-base.solidcraft) fait foi : ce fichier le suit.
+# Repère : origine au centre de la boîte, x vers la droite, y vers le haut, vu de face ;
+# z = 0 sur le nu du mur (bord de la boîte), positif vers la pièce.
+
+# --- Contrat avec les appareils (README.md) : figé dès le premier appareil fabriqué ---
+
+[platine]
+width = 74.0
+height = 74.0
+thickness = 3.5
+corner_radius = 5.0
+
+[hooks]                 # crochets : deux encoches en biseau dans le bord haut, ouvertes côté mur
+x = [-17.0, 17.0]       # centres
+width = 10.0
+depth = 4.25            # depuis le bord haut, côté mur ; nulle à lip de la face avant
+lip = 0.75              # épaisseur laissée côté face avant
+
+[latch]                 # verrou : trois creux hémisphériques dans la tranche du bord bas, à mi-épaisseur
+x = [-20.0, 0.0, 20.0]
+diameter = 2.45         # 0,7 x l'épaisseur de la platine
+
+[connector]             # embase JST XH 2 points (B2B-XH-A) ; côté câble : boîtier XHP-2
+pins = ["5V", "GND"]    # broche 1, broche 2
+board_depth = 10.5      # de la face avant de la platine à la carte : 9,8 mm embase et fiche enfichées, 0,7 de marge
+
+# --- Propre au socle ---
+
+[box]                   # boîte d'encastrement Ø67, mesurée
+inner_diameter = 64.0
+screw_spacing = 60.0    # entraxe des vis, sur les deux axes
+boss_clearance = 55.0   # entre les faces intérieures des bossages de vis
+
+[board]
+diameter = 61.0         # cercle entaillé sur chaque axe de vis, face aux bossages de la boîte
+notch_width = 12.0
+boss_margin = 0.5       # entre les entailles et les bossages de la boîte
+thickness = 1.6
+# Vis de la carte (inserts dans la platine) : désalignées, la carte ne se monte que dans un sens ;
+# à 7 mm au moins du cuivre secteur (règle mains_to_mounting_holes de hardware/wall-power-base.kicad_dru)
+mounting_holes = [[-15.5, -19.5], [22.0, -11.5], [22.0, 11.5]]
+
+[connector_opening]     # ouverture de la platine autour de l'embase, bordée d'un manchon jusqu'à la carte
+# Centre de l'embase. Hors de l'IRM-10-5 : l'embase est sur l'autre face, mais ses broches traversent la carte.
+center = [19.5, 0.0]
+width = 10.0
+height = 12.0
+wall = 1.5              # manchon : le doigt ne passe pas derrière la platine, où sont les soudures du secteur
