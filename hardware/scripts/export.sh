@@ -15,11 +15,11 @@ KICAD_PYTHON=${KICAD_PYTHON:-/Applications/KiCad/KiCad.app/Contents/Frameworks/P
 rm -rf "$FAB" && mkdir -p "$FAB/gerbers" "$FAB/hand-soldered" "$FAB/jlcpcb-assembly" "$EXPORTS"
 kicad-cli sch erc --severity-all --exit-code-violations -o "$FAB/erc.rpt" "$BOARD.kicad_sch"
 kicad-cli pcb drc --schematic-parity --severity-all --exit-code-violations -o "$FAB/drc.rpt" "$BOARD.kicad_pcb"
-kicad-cli pcb export gerbers --layers F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts \
+kicad-cli pcb export gerbers --layers F.Cu,B.Cu,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts \
   --subtract-soldermask --no-protel-ext -o "$FAB/gerbers" "$BOARD.kicad_pcb"
-kicad-cli pcb export drill --format excellon --excellon-separate-th --generate-map --map-format gerberx2 \
+kicad-cli pcb export drill --format excellon --excellon-separate-th \
   -o "$FAB/gerbers" "$BOARD.kicad_pcb"
-(cd "$FAB/gerbers" && zip -q "../$BOARD-gerbers.zip" ./*)
+(cd "$FAB/gerbers" && zip -q "../$BOARD-gerbers.zip" ./*.gbr ./*.drl)
 
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT

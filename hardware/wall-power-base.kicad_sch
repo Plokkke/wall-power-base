@@ -1476,7 +1476,7 @@
 		)
 		(uuid "399eea75-a497-4d61-b7ab-888ef3d3b4f6")
 	)
-	(text "F1: TR5 holder + T1A time-lag fuse, to check against the 40 A cold-start inrush of PS1 (backlog)."
+	(text "F1: TR5 holder + T1A time-lag fuse (melts at 7.5 A2s, the 40 A cold start of PS1 needs well under 2)."
 		(exclude_from_sim no)
 		(at 22.86 156.21 0)
 		(effects
@@ -2708,7 +2708,7 @@
 				)
 			)
 		)
-		(property "Value" "KF128-5.08 (L, N)"
+		(property "Value" "KF128R-5.08 (L, N)"
 			(at 40.64 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2718,7 +2718,7 @@
 				)
 			)
 		)
-		(property "Footprint" "wall-power-base:TerminalBlock_Kefa_KF128-5.08_1x02"
+		(property "Footprint" "wall-power-base:TerminalBlock_Kefa_KF128R-5.08_1x02"
 			(at 40.64 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -2751,7 +2751,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C474952"
+		(property "LCSC" "C475082"
 			(at 40.64 101.6 0)
 			(hide yes)
 			(show_name no)

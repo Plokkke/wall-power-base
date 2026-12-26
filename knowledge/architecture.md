@@ -1,6 +1,6 @@
 # Architecture et décisions
 
-Contexte et contrat avec les appareils : [`README.md`](../README.md). Vocabulaire : [`lexique.md`](lexique.md). Cotes : [`geometry.toml`](../geometry.toml), lu par la carte et les appareils ; pour la platine, il suit le modèle 3D (`enclosure/wall-power-base.solidcraft`), qui fait foi.
+Contexte : [`README.md`](../README.md). Contrat avec les appareils : [`user-guide.md`](user-guide.md). Vocabulaire : [`lexique.md`](lexique.md). Cotes : [`geometry.toml`](../geometry.toml), lu par la carte et les appareils ; pour la platine, il suit le modèle 3D (`enclosure/wall-power-base.solidcraft`), qui fait foi.
 
 ## Principe
 
@@ -9,6 +9,10 @@ Contexte et contrat avec les appareils : [`README.md`](../README.md). Vocabulair
 - **DÉCIDÉ** Mean Well **IRM-10-5** (5 V, 2 A) pour tous les socles 5 V.
 - **DÉCIDÉ** Pas de détrompage par courant.
 - **DÉCIDÉ** Pas d'interrupteur sur le socle : il est sur l'appareil, côté 5 V.
+
+- **DÉCIDÉ** Fusible **T1A** temporisé (Littelfuse 372, 37211000001), vérifié par le calcul. Il fond à 7,5 A²s (fiche Littelfuse). L'appel de l'IRM-10 (40 A à froid sous 230 V, fiche Mean Well) en demande environ 0,15 avec un condensateur d'entrée estimé à 22 µF (Mean Well ne le publie pas), et 1,6 même si les 40 A duraient 1 ms entière. En régime, 0,15 A. Limite connue : son pouvoir de coupure est de 35 A ; sur un court-circuit franc, c'est aussi le disjoncteur du tableau qui protège.
+
+- **DÉCIDÉ** Bornier **Kefa KF128R-5.08** (LCSC C475082), broches coudées : les fils rigides arrivent droit du fond de la boîte au lieu de se plier dans 5 mm contre la paroi. Il occupe 10,2 × 15,2 mm sur la carte (broches comprises), logé entre le porte-fusible et la vis du bas ; ses vis se serrent carte sortie de la boîte.
 
 ## Socle
 

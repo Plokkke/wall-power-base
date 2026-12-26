@@ -3,7 +3,7 @@
 Le socle mural universel des appareils de la maison : il se visse sur une boîte d'encastrement, reçoit le **230 V** et fournit une **basse tension isolée (5 V)** sur un connecteur. Les appareils (le premier : [`home-intercom`](../home-intercom/README.md)) se branchent par un petit câble, puis **se posent** dessus : accrochés en haut, pivotés, clipsés en bas. Tout ce qui touche au secteur est ici ; la partie qu'on manipule, qu'on retire et qu'un enfant peut toucher n'en voit jamais.
 
 > [!NOTE]
-> **État du projet.** Décisions prises (ci-dessous et dans [`knowledge/architecture.md`](knowledge/architecture.md)) ; première platine à imprimer pour l'essai sur une boîte ([`enclosure/`](enclosure/README.md)) ; schéma et carte routée en ébauche ([`hardware/`](hardware/README.md)). Restent le bornier, le fusible, et la forme des crochets et du verrou côté appareil ([`knowledge/backlog.md`](knowledge/backlog.md)). Vocabulaire : [`knowledge/lexique.md`](knowledge/lexique.md).
+> **État du projet.** Décisions prises (ci-dessous et dans [`knowledge/architecture.md`](knowledge/architecture.md)) ; première platine à imprimer pour l'essai sur une boîte (`enclosure/`) ; schéma et carte routée en ébauche ([`hardware/`](hardware/README.md)). Reste la forme des crochets et du verrou côté appareil ([`knowledge/backlog.md`](knowledge/backlog.md)). Vocabulaire : [`knowledge/lexique.md`](knowledge/lexique.md).
 
 ## Ce que ça doit faire
 
@@ -13,25 +13,11 @@ Le socle mural universel des appareils de la maison : il se visse sur une boîte
 - **Fournir 5 V, 2 A** à l'appareil, par un connecteur basse tension au fond d'une ouverture bordée d'un manchon : rien du secteur n'est accessible au doigt, socle seul.
 - **Servir à tous les appareils muraux** : interphone aujourd'hui, demain d'autres (capteurs, écran, thermostat…). Le socle fixe la tension, comme un chargeur USB ; un appareil qui a besoin d'autre chose la fabrique lui-même.
 
-## Le contrat avec les appareils
+## Utiliser le socle
 
-C'est la partie qui ne doit plus bouger une fois le premier appareil fabriqué. Les cotes (platine, encoches et creux de la pose, profondeur du connecteur) sont dans [`geometry.toml`](geometry.toml).
+**[Guide d'utilisation](knowledge/user-guide.md)** : l'interface électrique et mécanique pour concevoir un appareil (le contrat, avec plan coté), l'installation au mur, la pose et le dépannage.
 
-Un **câble court et souple** relie la carte du socle à l'appareil : la carte de l'appareil se place où elle veut, à la profondeur qu'elle veut. L'autre extrémité du câble est au choix de l'appareil (connecteur, bornier, fils soudés).
-
-| Côté socle | |
-|---|---|
-| Embase | **JST XH 2 points**, B2B-XH-A (LCSC C158012), au fond d'une ouverture de la platine de 10 × 12 mm |
-| Fiche du câble | boîtier XHP-2, contacts sertis SXH, 2 fils AWG22 (3 A par contact) |
-| Broche 1 | **+ 5 V**, 2 A au plus |
-| Broche 2 | **masse** |
-| Profondeur | embase et fiche enfichées (9,8 mm) ne dépassent pas de la face avant : la carte est à 10,5 mm. Seuls les fils sortent ; l'appareil loge leur coude et le mou du câble |
-
-La forme du connecteur empêche de brancher la fiche à l'envers, mais **les câbles XH tout faits ne suivent pas tous le même ordre de fils** : vérifier la polarité au multimètre avant le premier branchement.
-
-Une autre tension (12 V…) prendra **un autre connecteur**, jamais celui-ci.
-
-Côté appareil (la protection est déjà prévue dans `home-intercom`, dont les pointes sont à remplacer par le câble) : son propre interrupteur marche/arrêt sur le 5 V, une diode sur l'entrée du socle (l'USB de l'appareil ne renvoie jamais de courant vers le socle), une TVS et un condensateur réservoir. Le socle n'a **pas d'interrupteur** : le disjoncteur et le débrochage suffisent pour intervenir.
+En bref : **5 V, 2 A au plus**, sur un connecteur JST XH 2 points (broche 1 = + 5 V, broche 2 = masse) ; l'appareil s'accroche en haut d'une platine de 74 × 74 mm et se clipse en bas.
 
 ## Décisions déjà prises
 
@@ -53,6 +39,6 @@ Côté appareil (la protection est déjà prévue dans `home-intercom`, dont les
 | `geometry.toml` | les cotes lues par la carte et les appareils ; pour la platine, elles suivent le modèle 3D |
 | `hardware/` | schéma et carte KiCad du socle (partie secteur et connecteur) |
 | `enclosure/` | la platine imprimée : fixation sur la boîte, carte, ouverture du connecteur, crochets et verrou |
-| `knowledge/` | architecture et décisions, backlog, lexique |
+| `knowledge/` | guide d'utilisation, architecture et décisions, backlog, lexique |
 
 Pas de firmware : le socle est passif.

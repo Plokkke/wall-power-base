@@ -3,7 +3,7 @@
 # Repère : origine au centre de la boîte, x vers la droite, y vers le haut, vu de face ;
 # z = 0 sur le nu du mur (bord de la boîte), positif vers la pièce.
 
-# --- Contrat avec les appareils (README.md) : figé dès le premier appareil fabriqué ---
+# --- Contrat avec les appareils (knowledge/user-guide.md) : figé dès le premier appareil fabriqué ---
 
 [platine]
 width = 74.0
@@ -40,6 +40,8 @@ thickness = 1.6
 # Vis de la carte (inserts dans la platine) : désalignées, la carte ne se monte que dans un sens ;
 # à 7 mm au moins du cuivre secteur (règle mains_to_mounting_holes de hardware/wall-power-base.kicad_dru)
 mounting_holes = [[-15.5, -19.5], [22.0, -11.5], [22.0, 11.5]]
+# Trous de calage de JLCPCB (assemblage Economic) : 1,152 mm non métallisés, coins opposés, sans rôle une fois posé
+tooling_holes = [[19.5, 20.0], [19.5, -20.0], [-20.5, -19.0]]
 
 [connector_opening]     # ouverture de la platine autour de l'embase, bordée d'un manchon jusqu'à la carte
 # Centre de l'embase. Hors de l'IRM-10-5 : l'embase est sur l'autre face, mais ses broches traversent la carte.

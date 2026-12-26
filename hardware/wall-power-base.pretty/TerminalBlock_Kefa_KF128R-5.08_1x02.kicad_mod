@@ -1,0 +1,99 @@
+(footprint "TerminalBlock_Kefa_KF128R-5.08_1x02"
+	(version 20260206)
+	(generator "wall-power-base")
+	(layer "F.Cu")
+	(descr "Kefa KF128R-5.08-2P screw terminal (LCSC C475082), from the Kefa drawing: 5.08 mm pitch, 1.4 mm holes, lying body 10.16 x 14.1 mm (latch 0.6 mm at -x), 10.7 mm high, starting 1.1 mm from the pin axis; wire entry from above, 4.5 mm from the pin side of the body, screws at the +y end, 5.7 mm above the board; 250 V 24 A, up to 2.5 mm2")
+	(property "Reference" "REF**"
+		(at 9.3 3 0)
+		(layer "F.SilkS")
+		(uuid "f34d621a-de53-4942-97fd-fb4d29dde958")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TerminalBlock_Kefa_KF128R-5.08_1x02"
+		(at 2.54 17 0)
+		(layer "F.Fab")
+		(uuid "e1cc6e2c-836d-40b4-a22d-642298dcdaeb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start -2.54 1.1)
+		(end 7.62 15.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "7c6b266a-5ec8-4548-93d6-e6562cc9210d")
+	)
+	(fp_rect
+		(start -2.66 1.6)
+		(end 7.74 15.32)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "51db1adc-dcfd-4486-a08a-0e924551c238")
+	)
+	(fp_rect
+		(start -3.39 -1.45)
+		(end 7.87 15.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "1c754dd6-c4e6-44f9-8a3f-3738bf1036c7")
+	)
+	(fp_text user "WIRES"
+		(at 2.54 5.6 0)
+		(layer "F.Fab")
+		(uuid "19f15c04-4c10-4576-b3d3-af1fa596f7fb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 0.0 0)
+		(size 2.5 2.5)
+		(drill 1.4)
+		(layers "*.Cu" "*.Mask")
+		(uuid "29c6aeb8-5824-44af-b8fb-52c68ad2139a")
+	)
+	(pad "2" thru_hole circle
+		(at 5.08 0)
+		(size 2.5 2.5)
+		(drill 1.4)
+		(layers "*.Cu" "*.Mask")
+		(uuid "5d3fba2e-e1b1-434f-b0b1-be226ad63f87")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/wall-power-base.pretty/TerminalBlock_Kefa_KF128R-5.08_1x02.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
