@@ -65,11 +65,13 @@
 <text x="811.0" y="215.0" text-anchor="start" class="">mur</text>
 <text x="1018.5" y="65.0" text-anchor="middle" class="t">Coupe du verrou (bas)</text>
 <rect x="980.0" y="85.0" width="77.0" height="110.0" rx="0" class="p"/>
-<path d="M991.5 195a27.0 27.0 0 0 1 53.9 0z" class="c"/>
+<path d="M991.5 195a33.7 33.7 0 0 1 53.9 0z" class="c"/>
 <line x1="991.5" y1="220.0" x2="1045.5" y2="220.0" class="d"/>
 <line x1="991.5" y1="215.0" x2="991.5" y2="225.0" class="d"/>
 <line x1="1045.5" y1="215.0" x2="1045.5" y2="225.0" class="d"/>
 <text x="1018.5" y="214.0" text-anchor="middle" class="dt">Ø 2,45</text>
+<text x="1018.5" y="255.0" text-anchor="middle" class="">calotte de sphère</text>
+<text x="1018.5" y="273.0" text-anchor="middle" class="">profondeur 0,61, rayon 1,53</text>
 <text x="972.0" y="135.0" text-anchor="end" class="">pièce</text>
 <text x="1071.0" y="135.0" text-anchor="start" class="">mur</text>
 <text x="873.5" y="358.0" text-anchor="middle" class="t">Coupe de l'ouverture</text>

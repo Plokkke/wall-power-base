@@ -1,5 +1,5 @@
 # Cotes partagées par la platine (enclosure/), la carte (hardware/) et les appareils. Millimètres.
-# Pour la platine, le modèle 3D (enclosure/wall-power-base.solidcraft) fait foi : ce fichier le suit.
+# Pour la platine, le modèle 3D (enclosure/platine.solidcraft) fait foi : ce fichier le suit.
 # Repère : origine au centre de la boîte, x vers la droite, y vers le haut, vu de face ;
 # z = 0 sur le nu du mur (bord de la boîte), positif vers la pièce.
 
@@ -17,9 +17,10 @@ width = 10.0
 depth = 4.25            # depuis le bord haut, côté mur ; nulle à lip de la face avant
 lip = 0.75              # épaisseur laissée côté face avant
 
-[latch]                 # verrou : trois creux hémisphériques dans la tranche du bord bas, à mi-épaisseur
+[latch]                 # verrou : trois creux en calotte de sphère dans la tranche du bord bas, à mi-épaisseur
 x = [-20.0, 0.0, 20.0]
-diameter = 2.45         # 0,7 x l'épaisseur de la platine
+diameter = 2.45         # au bord : 0,7 x l'épaisseur de la platine
+depth = 0.6125          # diameter / 4, soit 1/5 de la sphère (rayon 1,53) : bord à 53°, la bosse glisse au lieu de buter
 
 [connector]             # embase JST XH 2 points (B2B-XH-A) ; côté câble : boîtier XHP-2
 pins = ["5V", "GND"]    # broche 1, broche 2

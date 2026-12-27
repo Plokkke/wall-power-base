@@ -57,7 +57,7 @@ Circuit 2 couches rond, d'environ 60 mm de diamètre, entaillé pour passer entr
 
 ### Platine
 
-Une seule pièce imprimée en 3D, en PETG, de 74 × 74 mm et 3,5 mm d'épaisseur. Elle porte la carte, se visse sur la boîte et reçoit l'appareil. **[Voir la platine en 3D](enclosure/wall-power-base.stl)**.
+Une seule pièce imprimée en 3D, en PETG, de 74 × 74 mm et 3,5 mm d'épaisseur. Elle porte la carte, se visse sur la boîte et reçoit l'appareil. **[Voir la platine en 3D](enclosure/platine.stl)**.
 
 ## Fabriquer, monter, utiliser
 

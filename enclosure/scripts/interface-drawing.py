@@ -99,11 +99,14 @@ def hook_detail(x, y):
 
 def latch_detail(x, y):
     """Section through a latch dimple, on the bottom edge."""
-    t, radius = T * DETAIL, LATCH["diameter"] / 2 * DETAIL
+    t, half, depth = T * DETAIL, LATCH["diameter"] / 2 * DETAIL, LATCH["depth"] * DETAIL
+    radius = (half**2 + depth**2) / (2 * depth)
     yield text(x + t / 2, y - 20, "Coupe du verrou (bas)", "t")
     yield rect(x, y, t, 110, "p")
-    yield f'<path d="M{x + t / 2 - radius:.1f} {y + 110}a{radius:.1f} {radius:.1f} 0 0 1 {2 * radius:.1f} 0z" class="c"/>'
-    yield from dimension(x + t / 2 - radius, y + 135, x + t / 2 + radius, y + 135, f"Ø {fr(LATCH['diameter'])}")
+    yield f'<path d="M{x + t / 2 - half:.1f} {y + 110}a{radius:.1f} {radius:.1f} 0 0 1 {2 * half:.1f} 0z" class="c"/>'
+    yield from dimension(x + t / 2 - half, y + 135, x + t / 2 + half, y + 135, f"Ø {fr(LATCH['diameter'])}")
+    yield text(x + t / 2, y + 170, "calotte de sphère")
+    yield text(x + t / 2, y + 188, f"profondeur {fr(round(LATCH['depth'], 2))}, rayon {fr(round(radius / DETAIL, 2))}")
     yield text(x - 8, y + 50, "pièce", anchor="end")
     yield text(x + t + 14, y + 50, "mur", anchor="start")
 
