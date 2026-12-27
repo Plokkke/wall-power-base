@@ -76,6 +76,10 @@ Une seule pièce imprimée en 3D, en PETG, de 74 × 74 mm et 3,5 mm d'épaisseur
 - [`knowledge/architecture.md`](knowledge/architecture.md) : les choix de conception et leurs raisons.
 - [`knowledge/lexique.md`](knowledge/lexique.md) : les mots du projet.
 
+## Licence
+
+[MIT](LICENSE) : carte et platine sont libres de reproduction, de modification et de commercialisation.
+
 ---
 
 **Mots-clés** : alimentation murale 5 V, boîte d'encastrement 67 mm, 230 V vers 5 V isolé, Mean Well IRM-10-5, JST XH, support mural ESP32, domotique, Home Assistant, ESPHome, DIY, circuit imprimé KiCad, JLCPCB, impression 3D.
