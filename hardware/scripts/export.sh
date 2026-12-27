@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Everything generated from the KiCad project (KiCad 10 kicad-cli):
 #   fabrication/  Gerbers and drill, LCSC cart (hand-soldered/), JLCPCB BOM and CPL (jlcpcb-assembly/); not versioned
-#   exports/      renders, schematic, STEP model for the enclosure
+#   exports/      renders (with parts, and -bare without), schematic, STEP model for the enclosure
 # The JLCPCB scripts are those of viessmann-optolink-esphome, cloned next to this repository.
 set -euo pipefail
 
@@ -30,7 +30,9 @@ kicad-cli sch export bom --fields 'Value,Reference,Footprint,LCSC,${QUANTITY}' \
 "$JLCPCB_SCRIPTS/jlcpcb-files.py" "$TMP/bom.csv" "$TMP/pos.csv" "$FAB/hand-soldered/$BOARD-lcsc-cart.csv" \
   "$FAB/jlcpcb-assembly/$BOARD-bom.csv" "$FAB/jlcpcb-assembly/$BOARD-cpl.csv"
 
+perl -0pe 's/\(model (?:"[^"]*"|[^()"]++|(\((?:"[^"]*"|[^()"]++|(?1))*\)))*\)//g' "$BOARD.kicad_pcb" > "$TMP/bare.kicad_pcb"  # no 3D models
 for side in top bottom; do
+  kicad-cli pcb render --side "$side" --width 1100 --height 1000 -o "$EXPORTS/$BOARD-$side-bare.png" "$TMP/bare.kicad_pcb"
   kicad-cli pcb render --side "$side" --width 1600 --height 1000 -o "$EXPORTS/$BOARD-$side.png" "$BOARD.kicad_pcb"
 done
 kicad-cli pcb export step --force -o "$EXPORTS/$BOARD.step" "$BOARD.kicad_pcb"

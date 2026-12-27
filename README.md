@@ -1,44 +1,81 @@
 # wall-power-base
 
-Le socle mural universel des appareils de la maison : il se visse sur une boîte d'encastrement, reçoit le **230 V** et fournit une **basse tension isolée (5 V)** sur un connecteur. Les appareils (le premier : [`home-intercom`](../home-intercom/README.md)) se branchent par un petit câble, puis **se posent** dessus : accrochés en haut, pivotés, clipsés en bas. Tout ce qui touche au secteur est ici ; la partie qu'on manipule, qu'on retire et qu'un enfant peut toucher n'en voit jamais.
+Un socle mural qui transforme une boîte électrique standard en alimentation 5 V : on y accroche un interphone, un clavier, un écran ou un capteur, sans prise, sans bloc secteur et sans câble apparent.
+
+| Côté pièce | Côté mur |
+|---|---|
+| ![Socle vu de face](enclosure/wall-power-base-front.png) | ![Socle vu de dos, avec sa carte](enclosure/wall-power-base-back.png) |
 
 > [!NOTE]
-> **État du projet.** Décisions prises (ci-dessous et dans [`knowledge/architecture.md`](knowledge/architecture.md)) ; première platine à imprimer pour l'essai sur une boîte (`enclosure/`) ; schéma et carte routée en ébauche ([`hardware/`](hardware/README.md)). Reste la forme des crochets et du verrou côté appareil ([`knowledge/backlog.md`](knowledge/backlog.md)). Vocabulaire : [`knowledge/lexique.md`](knowledge/lexique.md).
+> **État du projet.** La carte, la platine et les fichiers de commande sont prêts, mais **rien n'est encore fabriqué ni testé**. Prochaine étape : essayer la platine imprimée sur une vraie boîte, puis commander les cartes ([ce qui reste à faire](knowledge/backlog.md)).
 
-## Ce que ça doit faire
+## Ce que ça permet
 
-- **Se poser sur une boîte d'encastrement NF C 15-100** (Ø 67 mm, vis de fixation à 60 mm d'entraxe), comme un interrupteur ou une prise.
-- **Recevoir le 230 V sur un bornier à vis** (L, N ; appareil de classe II : la terre, si elle arrive dans la boîte, est isolée et ne se raccorde pas).
-- **Protéger** : fusible temporisé sur porte-fusible, varistance, convertisseur AC/DC isolé, **3 mm dans l'air et 6 mm de ligne de fuite** entre le secteur et la basse tension.
-- **Fournir 5 V, 2 A** à l'appareil, par un connecteur basse tension au fond d'une ouverture bordée d'un manchon : rien du secteur n'est accessible au doigt, socle seul.
-- **Servir à tous les appareils muraux** : interphone aujourd'hui, demain d'autres (capteurs, écran, thermostat…). Le socle fixe la tension, comme un chargeur USB ; un appareil qui a besoin d'autre chose la fabrique lui-même.
+- **Alimenter un appareil mural** en 5 V, jusqu'à 2 A (10 W) : de quoi faire tourner un ESP32 avec écran, LED et haut-parleur.
+- **Garder un mur propre** : toute l'électronique est dans la boîte, l'appareil recouvre la platine.
+- **Changer d'appareil sans toucher au 230 V** : il se débranche et se décroche à la main ; un autre prend sa place.
+- **Concevoir ses propres appareils** : l'interface est documentée et cotée, et la même pour tous.
 
-## Utiliser le socle
+## Compatibilité
 
-**[Guide d'utilisation](knowledge/user-guide.md)** : l'interface électrique et mécanique pour concevoir un appareil (le contrat, avec plan coté), l'installation au mur, la pose et le dépannage.
+- **Au mur** : boîte d'encastrement 1 poste de **Ø 67 mm**, vis à **60 mm** d'entraxe, celle d'une prise ou d'un interrupteur français. Profondeur conseillée : 50 mm. Il faut la **phase et le neutre** dans la boîte.
+- **Côté appareil** : tout ce qui s'alimente en 5 V et reprend l'interface du [guide d'usage](knowledge/user-guide.md).
 
-En bref : **5 V, 2 A au plus**, sur un connecteur JST XH 2 points (broche 1 = + 5 V, broche 2 = masse) ; l'appareil s'accroche en haut d'une platine de 74 × 74 mm et se clipse en bas.
+## Comment ça marche
 
-## Décisions déjà prises
+Le socle est passif : ni firmware, ni réglage. Le 230 V arrive sur un bornier, traverse un fusible et une varistance, puis un convertisseur isolé en fait du 5 V, disponible sur un petit connecteur au fond de la platine.
 
-- **Convertisseur Mean Well IRM-10-5** (5 V, 2 A, 10 W ; LCSC C2857903, environ 4,40 $). 2 A partout, même pour les appareils sobres : c'est une capacité, pas un courant imposé, et l'écart de prix avec un module de 5 W est d'environ 1 $. Préféré au Hi-Link HLK-10M05 (environ 1,50 $ de moins) pour ses certifications : il reste branché en permanence, y compris dans des chambres d'enfants. L'interphone demande jusqu'à environ 1,6 A (ampli 3 W, Wi-Fi, LED).
-- **Pas de détrompage par courant** (lamelles de hauteurs différentes, envisagées puis écartées) : un appareil trop gourmand fait seulement passer le Mean Well en protection, rien ne brûle, et une panne muette (enfiché mais éteint) ressemble à un appareil cassé. Le détrompage sert à la **tension** : un connecteur différent par tension.
-- **Fusible et varistance côté mur**, dans le socle.
+```mermaid
+flowchart LR
+  M[Boîte murale<br>230 V] --> J1[Bornier] --> F[Fusible T1A<br>+ varistance] --> PS[Convertisseur isolé<br>230 V → 5 V] --> J2[Connecteur JST XH]
+  J2 -- câble court --> A[Appareil]
+```
 
-## Références
+## Le matériel
 
-- Conventions des projets d'objets connectés : [`../README.md`](../README.md) ; générales : [`COOKBOOK.md`](../../../COOKBOOK.md).
-- **Partie secteur déjà faite** dans [`viessmann-optolink-esphome`](../viessmann-optolink-esphome/README.md) : bornier Kefa KF128, porte-fusible TR5, fusible T1A, varistance Bourns MOV-07D431K, distances d'isolement (`knowledge/architecture.md` § Alimentation, schéma dans `hardware/`).
-- **Règles de dessin KiCad** : `CLAUDE.md` de [`sauter-marapi-esphome`](../sauter-marapi-esphome/CLAUDE.md) (domaines de tension séparés par une barrière rouge, référence LCSC sur chaque pièce, scripts d'export).
-- **Premier appareil** : [`home-intercom/knowledge/architecture.md`](../home-intercom/knowledge/architecture.md) et ses pièces côté 5 V dans [`home-intercom/hardware/README.md`](../home-intercom/hardware/README.md).
+> [!WARNING]
+> Ce montage travaille en 230 V et n'est pas certifié. Couper le disjoncteur et vérifier l'absence de tension avant toute intervention. En cas de doute, faites appel à un électricien.
 
-## Le dépôt
+### Alimentation 230 V
 
-| Dossier | Contenu |
+- **Convertisseur isolé** Mean Well IRM-10-5 (5 V, 2 A), choisi pour ses certifications : il reste branché en permanence.
+- **Fusible T1A** temporisé, sur porte-fusible, et **varistance** contre les surtensions.
+- **Bornier à vis** pour la phase et le neutre.
+- **6 mm** entre le 230 V et le 5 V sur la carte.
+
+### Schéma
+
+<img src="hardware/exports/wall-power-base-schematic.svg" alt="Schéma" width="100%">
+
+### Carte
+
+Circuit 2 couches rond, d'environ 60 mm de diamètre, entaillé pour passer entre les vis de la boîte.
+
+| Côté mur | Côté pièce |
 |---|---|
-| `geometry.toml` | les cotes lues par la carte et les appareils ; pour la platine, elles suivent le modèle 3D |
-| `hardware/` | schéma et carte KiCad du socle (partie secteur et connecteur) |
-| `enclosure/` | la platine imprimée : fixation sur la boîte, carte, ouverture du connecteur, crochets et verrou |
-| `knowledge/` | guide d'utilisation, architecture et décisions, backlog, lexique |
+| ![Dessus](hardware/exports/wall-power-base-top-bare.png) | ![Dessous](hardware/exports/wall-power-base-bottom-bare.png) |
 
-Pas de firmware : le socle est passif.
+### Platine
+
+Une seule pièce imprimée en 3D, en PETG, de 74 × 74 mm et 3,5 mm d'épaisseur. Elle porte la carte, se visse sur la boîte et reçoit l'appareil. **[Voir la platine en 3D](enclosure/wall-power-base.stl)**.
+
+## Fabriquer, monter, utiliser
+
+1. **[Fabrication](knowledge/fabrication.md)** : commander la carte assemblée, acheter les pièces à part, souder et assembler.
+2. **[Montage](knowledge/montage.md)** : préparer la boîte, raccorder les fils et fixer le socle au mur.
+3. **[Usage](knowledge/user-guide.md)** : concevoir un appareil compatible, le poser, dépanner.
+
+## Limites connues
+
+- **Prototype** : les cotes ajustées (accroche, clips, place des fils dans la boîte) restent à valider en vrai.
+- **Pas d'interrupteur**.
+- **Câbles JST XH** : selon le vendeur, le fil rouge est d'un côté ou de l'autre de la fiche. Vérifier qu'il arrive bien sur le + 5 V ([comment choisir le bon](knowledge/fabrication.md#sens-des-fils-du-câble)).
+
+## Pour aller plus loin
+
+- [`knowledge/architecture.md`](knowledge/architecture.md) : les choix de conception et leurs raisons.
+- [`knowledge/lexique.md`](knowledge/lexique.md) : les mots du projet.
+
+---
+
+**Mots-clés** : alimentation murale 5 V, boîte d'encastrement 67 mm, 230 V vers 5 V isolé, Mean Well IRM-10-5, JST XH, support mural ESP32, domotique, Home Assistant, ESPHome, DIY, circuit imprimé KiCad, JLCPCB, impression 3D.

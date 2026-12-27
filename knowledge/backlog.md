@@ -2,8 +2,7 @@
 
 | Sujet | Quoi | État |
 |---|---|---|
-| Essai de la platine | imprimer `enclosure/wall-power-base.stl` (PLA), la poser sur une boîte : centrage, lumières, planéité contre le mur, vis de la boîte (têtes, griffes) | à faire |
-| Interphone | `../home-intercom/` attend encore des pointes (J1) et son script d'empreintes lit `[plots]`, retiré de `geometry.toml` : passer au câble | à faire |
+| Essai de la platine | imprimer `enclosure/wall-power-base.stl` (PLA), la poser sur une boîte : centrage, lumières, planéité contre le mur, vis de la boîte (têtes, griffes), rotation de 12° pour les trous de serrure (les entailles de la carte, 12 mm de large, butent-elles sur les bossages ?) | à faire |
 | Câble | longueur, gaine, ordre des fils ; jeu réel de la fiche dans l'ouverture (la sortir sans tirer sur les fils) | à vérifier à l'essai |
 | Crochets et verrou | forme côté appareil (crochets dans les deux encoches du haut, bossages dans les trois creux du bas), vis anti-enfant | à décider avec le boîtier de l'interphone |
 | Profondeur de boîte | entretoises 7 mm + carte 1,6 mm + IRM-10-5 21,5 mm : environ 30 mm sous le nu du mur, 4 mm de plus qu'avec les plots ; il reste environ 10 mm pour les fils dans une boîte de 40 mm, conseiller 50 mm ? | à vérifier à l'essai |
