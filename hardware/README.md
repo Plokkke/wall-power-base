@@ -21,7 +21,7 @@ Schéma et circuit imprimé KiCad 10 : bornier, fusible, varistance, Mean Well I
 | `no-frame.kicad_wks` | feuille sans cadre ni cartouche, pour un schéma au plus juste |
 | `wall-power-base.kicad_dru` | distances d'isolement secteur |
 | `wall-power-base.pretty/` | empreintes du projet : bornier Kefa KF128R (et son volume `.step`) et varistance MOV-07D, tirés des fiches techniques ; l'embase vient de la bibliothèque KiCad |
-| `scripts/export.sh` | contrôles (ERC, DRC), puis `fabrication/` (Gerbers, panier LCSC, BOM et CPL JLCPCB ; non versionné) et `exports/` (rendus, schéma, `.step`) ; réutilise les scripts JLCPCB de `../../viessmann-optolink-esphome/` |
+| `scripts/export.sh` | contrôles (ERC, DRC), puis `fabrication/` (Gerbers, panier LCSC, BOM et CPL JLCPCB ; non versionné) et la carte dans `../exports/` (rendus, schéma, `.step`) ; réutilise les scripts JLCPCB de `../../viessmann-optolink-esphome/` |
 | `scripts/geometry.py` | applique `../geometry.toml` à la carte : contour, position de l'embase, trous de fixation, trous de calage JLCPCB |
 
 ## Après un changement de `geometry.toml`

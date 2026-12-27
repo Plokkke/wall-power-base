@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["trimesh", "shapely", "numpy", "scipy", "networkx", "rtree", "matplotlib"]
 # ///
-"""Draws the device side of the guide from device.solidcraft (needs solidcraft-cli): knowledge/device-sections.svg and device-bevel.svg.
+"""Draws the device side of the guide from device.solidcraft (needs solidcraft-cli): exports/device-sections.svg and device-bevel.svg.
 
 Shapes are true to the model; the dimensions written on them are not computed: check them after a change.
 """
@@ -22,7 +22,7 @@ from matplotlib.transforms import Affine2D
 from shapely.geometry import Polygon
 
 ROOT = Path(__file__).parents[1]
-KNOWLEDGE = ROOT.parent / "knowledge"
+EXPORTS = ROOT.parent / "exports"
 PLATINE, DEVICE = "wall-power-base", "Body2"  # body names in the model
 PARTS = {PLATINE: ("#cfd6de", "#333333"), DEVICE: ("#f4c27a", "#8a5a10")}
 
@@ -79,7 +79,7 @@ def note(ax, point, label, at):
 
 
 def save(figure, name):
-    figure.savefig(KNOWLEDGE / name, metadata={"Date": None})
+    figure.savefig(EXPORTS / name, metadata={"Date": None})
 
 
 def sections(parts):

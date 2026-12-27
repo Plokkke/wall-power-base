@@ -27,7 +27,7 @@ L'embase a son côté ouvert, celui du détrompeur, à **droite** vu de face. Se
 
 ### Interface mécanique
 
-![Plan coté de l'interface](interface.svg)
+![Plan coté de l'interface](../exports/interface.svg)
 
 Cotes en millimètres. En gris : les lumières des vis de la boîte.
 
@@ -45,10 +45,10 @@ Cotes en millimètres. En gris : les lumières des vis de la boîte.
 
 Un cadre à reprendre au dos de l'appareil : [`device.solidcraft`](../enclosure/device.solidcraft).
 
-![Coupes du cadre accroché à la platine](device-sections.svg)
+![Coupes du cadre accroché à la platine](../exports/device-sections.svg)
 
 - Deux languettes s'accrochent en haut, trois bosses sur lames souples se clipsent en bas.
 - Prévoir au dos la place des fils et du mou du câble.
 - Si le boîtier dépasse de plus de 10 mm au-dessus du cadre, tailler son dos en biseau de 3°. Sinon il bute contre le mur à l'accrochage.
 
-![Boîtier accroché en biais, puis clipsé](device-bevel.svg)
+![Boîtier accroché en biais, puis clipsé](../exports/device-bevel.svg)

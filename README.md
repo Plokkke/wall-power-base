@@ -4,7 +4,7 @@ Un socle mural qui transforme une boîte électrique standard en alimentation 5 
 
 | Côté pièce | Côté mur |
 |---|---|
-| ![Socle vu de face](enclosure/wall-power-base-front.png) | ![Socle vu de dos, avec sa carte](enclosure/wall-power-base-back.png) |
+| ![Socle vu de face](exports/socle-face.png) | ![Socle vu de dos, avec sa carte](exports/socle-dos.png) |
 
 > [!NOTE]
 > **État du projet.** La carte, la platine et les fichiers de commande sont prêts, mais **rien n'est encore fabriqué ni testé**. Prochaine étape : essayer la platine imprimée sur une vraie boîte, puis commander les cartes ([ce qui reste à faire](knowledge/backlog.md)).
@@ -45,7 +45,7 @@ flowchart LR
 
 ### Schéma
 
-<img src="hardware/exports/wall-power-base-schematic.svg" alt="Schéma" width="100%">
+<img src="exports/carte-schema.svg" alt="Schéma" width="100%">
 
 ### Carte
 
@@ -53,11 +53,11 @@ Circuit 2 couches rond, d'environ 60 mm de diamètre, entaillé pour passer entr
 
 | Côté mur | Côté pièce |
 |---|---|
-| ![Dessus](hardware/exports/wall-power-base-top-bare.png) | ![Dessous](hardware/exports/wall-power-base-bottom-bare.png) |
+| ![Dessus](exports/carte-dessus-nue.png) | ![Dessous](exports/carte-dessous-nue.png) |
 
 ### Platine
 
-Une seule pièce imprimée en 3D, en PETG, de 74 × 74 mm et 3,5 mm d'épaisseur. Elle porte la carte, se visse sur la boîte et reçoit l'appareil. **[Voir la platine en 3D](enclosure/platine.stl)**.
+Une seule pièce imprimée en 3D, en PETG, de 74 × 74 mm et 3,5 mm d'épaisseur. Elle porte la carte, se visse sur la boîte et reçoit l'appareil. **[Voir la platine en 3D](exports/platine.stl)**.
 
 ## Fabriquer, monter, utiliser
 

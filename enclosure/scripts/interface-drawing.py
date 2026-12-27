@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws knowledge/interface.svg, the dimensioned interface for device makers, from geometry.toml (Python 3.11+)."""
+"""Draws exports/interface.svg, the dimensioned interface for device makers, from geometry.toml (Python 3.11+)."""
 import math
 import tomllib
 from pathlib import Path
@@ -133,7 +133,7 @@ def main():
     parts = [*front_view(), *hook_detail(720, 85), *latch_detail(980, 85), *connector_detail(800, 420)]
     body = "\n".join(parts)
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 690" width="1150" height="690">\n<style>{STYLE}</style>\n<rect width="100%" height="100%" fill="#fff"/>\n{body}\n</svg>\n'
-    (ROOT / "knowledge" / "interface.svg").write_text(svg)
+    (ROOT / "exports" / "interface.svg").write_text(svg)
 
 
 if __name__ == "__main__":

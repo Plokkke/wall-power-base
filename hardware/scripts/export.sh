@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Everything generated from the KiCad project (KiCad 10 kicad-cli):
 #   fabrication/  Gerbers and drill, LCSC cart (hand-soldered/), JLCPCB BOM and CPL (jlcpcb-assembly/); not versioned
-#   exports/      renders (with parts, and -bare without), schematic, STEP model for the enclosure
+#   ../exports/   renders (with parts, and -nue without), schematic, STEP model for the enclosure
 # The JLCPCB scripts are those of viessmann-optolink-esphome, cloned next to this repository.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 BOARD=wall-power-base
 FAB=fabrication
-EXPORTS=exports
+EXPORTS=../exports
 JLCPCB_SCRIPTS=${JLCPCB_SCRIPTS:-../../viessmann-optolink-esphome/hardware/scripts}
 KICAD_PYTHON=${KICAD_PYTHON:-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3}
 
@@ -31,10 +31,11 @@ kicad-cli sch export bom --fields 'Value,Reference,Footprint,LCSC,${QUANTITY}' \
   "$FAB/jlcpcb-assembly/$BOARD-bom.csv" "$FAB/jlcpcb-assembly/$BOARD-cpl.csv"
 
 perl -0pe 's/\(model (?:"[^"]*"|[^()"]++|(\((?:"[^"]*"|[^()"]++|(?1))*\)))*\)//g' "$BOARD.kicad_pcb" > "$TMP/bare.kicad_pcb"  # no 3D models
-for side in top bottom; do
-  kicad-cli pcb render --side "$side" --width 1100 --height 1000 -o "$EXPORTS/$BOARD-$side-bare.png" "$TMP/bare.kicad_pcb"
-  kicad-cli pcb render --side "$side" --width 1600 --height 1000 -o "$EXPORTS/$BOARD-$side.png" "$BOARD.kicad_pcb"
+for view in top:dessus bottom:dessous; do
+  side=${view%:*} name=carte-${view#*:}
+  kicad-cli pcb render --side "$side" --width 1100 --height 1000 -o "$EXPORTS/$name-nue.png" "$TMP/bare.kicad_pcb"
+  kicad-cli pcb render --side "$side" --width 1600 --height 1000 -o "$EXPORTS/$name.png" "$BOARD.kicad_pcb"
 done
-kicad-cli pcb export step --force -o "$EXPORTS/$BOARD.step" "$BOARD.kicad_pcb"
+kicad-cli pcb export step --force -o "$EXPORTS/carte.step" "$BOARD.kicad_pcb"
 kicad-cli sch export svg -o "$TMP" "$BOARD.kicad_sch"
-mv "$TMP/$BOARD.svg" "$EXPORTS/$BOARD-schematic.svg"
+mv "$TMP/$BOARD.svg" "$EXPORTS/carte-schema.svg"

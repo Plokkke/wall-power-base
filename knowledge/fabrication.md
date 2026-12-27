@@ -14,7 +14,7 @@ Produire les fichiers avec `hardware/scripts/export.sh`, puis, sur le site :
 
 JLCPCB pose quatre pièces : bornier J1, porte-fusible F1, varistance RV1, convertisseur PS1. L'embase **J2 est sur l'autre face** : la laisser non posée.
 
-Avant de payer, contrôler dans l'aperçu l'orientation de **J1** (corps vers le bas de la carte, à l'opposé du fusible) et de **PS1** (entrées 230 V en haut), d'après [`wall-power-base-top.png`](../hardware/exports/wall-power-base-top.png).
+Avant de payer, contrôler dans l'aperçu l'orientation de **J1** (corps vers le bas de la carte, à l'opposé du fusible) et de **PS1** (entrées 230 V en haut), d'après [`carte-dessus.png`](../exports/carte-dessus.png).
 
 ## 2. Pièces à acheter à part
 
